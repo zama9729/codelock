@@ -1,0 +1,205 @@
+{
+  "name": "codelock",
+  "displayName": "CodeLock — Protect Files from AI Edits",
+  "description": "Password-protect files and folders from accidental or AI-driven changes. Offline, local, no cloud.",
+  "version": "0.7.1",
+  "publisher": "codelock",
+  "license": "MIT",
+  "icon": "media/codelock-icon.png",
+  "galleryBanner": {
+    "color": "#1a365d",
+    "theme": "dark"
+  },
+  "keywords": [
+    "security",
+    "protection",
+    "password",
+    "ai",
+    "cursor",
+    "offline",
+    "file lock",
+    "code lock",
+    "block ai",
+    "protect files",
+    "copilot",
+    "agent"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Machine Learning"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codelock",
+          "title": "CodeLock",
+          "icon": {
+            "light": "media/codelock-activity.svg",
+            "dark": "media/codelock-activity-dark.svg"
+          }
+        }
+      ]
+    },
+    "views": {
+      "codelock": [
+        {
+          "id": "codelock.panel",
+          "name": "Files",
+          "icon": "media/codelock-activity.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codelock.panel",
+        "contents": "Protect files and folders from AI and accidental edits.\n\n[Open CodeLock Panel](command:codelock.openCodeLock)\n[Retry Engine Setup](command:codelock.retryEngine)\n[View Logs](command:codelock.viewLogs)\n\nRequires Python 3.11+ on this computer."
+      }
+    ],
+    "commands": [
+      { "command": "codelock.openCodeLock", "title": "Open CodeLock", "category": "CodeLock", "icon": "$(shield)" },
+      { "command": "codelock.protectResource", "title": "Protect File", "category": "CodeLock" },
+      { "command": "codelock.protectFolder", "title": "Protect Folder", "category": "CodeLock" },
+      { "command": "codelock.unlockFile", "title": "Unlock File", "category": "CodeLock" },
+      { "command": "codelock.lockAgain", "title": "Lock Again", "category": "CodeLock" },
+      { "command": "codelock.removeProtection", "title": "Remove Protection", "category": "CodeLock" },
+      { "command": "codelock.changeProtection", "title": "Change Protection", "category": "CodeLock" },
+      { "command": "codelock.managePolicies", "title": "Manage Policies", "category": "CodeLock" },
+      { "command": "codelock.showPanel", "title": "Open CodeLock Panel (legacy)", "category": "CodeLock", "icon": "$(notebook)" },
+      { "command": "codelock.openLocks", "title": "Open Locks Tab", "category": "CodeLock" },
+      { "command": "codelock.openPolicies", "title": "Open Policies Tab", "category": "CodeLock" },
+      { "command": "codelock.openCheck", "title": "Open Check Tab", "category": "CodeLock" },
+      { "command": "codelock.openHistory", "title": "Open History Tab", "category": "CodeLock" },
+      { "command": "codelock.openSecurity", "title": "Open Security Tab", "category": "CodeLock" },
+      { "command": "codelock.lockCodeLock", "title": "Lock CodeLock", "category": "CodeLock" },
+      { "command": "codelock.protectFile", "title": "Protect File (legacy)", "category": "CodeLock" },
+      { "command": "codelock.unprotect", "title": "Remove Protection (legacy)", "category": "CodeLock" },
+      { "command": "codelock.unlock", "title": "Unlock File (legacy)", "category": "CodeLock" },
+      { "command": "codelock.lock", "title": "Lock Again (legacy)", "category": "CodeLock" },
+      { "command": "codelock.setPassword", "title": "Set Password", "category": "CodeLock" },
+      { "command": "codelock.reset", "title": "Reset", "category": "CodeLock" },
+      { "command": "codelock.showAudit", "title": "Show Audit Log", "category": "CodeLock" },
+      { "command": "codelock.validatePolicy", "title": "Validate Policy", "category": "CodeLock" },
+      { "command": "codelock.retryEngine", "title": "Retry Engine", "category": "CodeLock" },
+      { "command": "codelock.viewLogs", "title": "View Logs", "category": "CodeLock" }
+    ],
+    "keybindings": [
+      {
+        "command": "codelock.openCodeLock",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codelock.openCodeLock",
+          "when": "view == codelock.panel",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        { "command": "codelock.openCodeLock", "when": "workspaceFolderCount > 0" },
+        { "command": "codelock.openLocks", "when": "workspaceFolderCount > 0" },
+        { "command": "codelock.openPolicies", "when": "workspaceFolderCount > 0" },
+        { "command": "codelock.openSecurity", "when": "workspaceFolderCount > 0" }
+      ],
+      "explorer/context": [
+        {
+          "submenu": "codelock.explorer",
+          "group": "codelock@1"
+        }
+      ],
+      "codelock.explorer": [
+        {
+          "command": "codelock.protectResource",
+          "when": "!explorerResourceIsFolder && codelock.showProtect",
+          "group": "1@1"
+        },
+        {
+          "command": "codelock.protectResource",
+          "when": "explorerResourceIsFolder",
+          "group": "1@2"
+        },
+        {
+          "command": "codelock.protectFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "1@3"
+        },
+        {
+          "command": "codelock.unlockFile",
+          "when": "codelock.showUnlock",
+          "group": "2@1"
+        },
+        {
+          "command": "codelock.lockAgain",
+          "when": "codelock.showLockAgain",
+          "group": "2@2"
+        },
+        {
+          "command": "codelock.changeProtection",
+          "when": "codelock.showChange",
+          "group": "3@1"
+        },
+        {
+          "command": "codelock.removeProtection",
+          "when": "codelock.showRemove",
+          "group": "4@1"
+        },
+        {
+          "command": "codelock.managePolicies",
+          "group": "5@1"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "codelock.explorer",
+        "label": "CodeLock"
+      }
+    ],
+    "configuration": {
+      "title": "CodeLock",
+      "properties": {
+        "codelock.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python interpreter used to run the local CodeLock engine. Leave empty to use 'python' on PATH."
+        },
+        "codelock.diagnosticMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Write additional engine diagnostics to the CodeLock output channel."
+        },
+        "codelock.defaultUnlockDuration": {
+          "type": "string",
+          "default": "manual",
+          "enum": ["manual", "once", "5m", "15m", "30m", "1h", "4h", "until_close"],
+          "description": "Default authorization duration when unlocking protected files. Use manual to stay unlocked until you lock."
+        },
+        "codelock.lockSessionsOnIdeClose": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, all unlock sessions are cleared when VS Code/Cursor closes and on the next startup."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc -p ./ --noEmit",
+    "bundle-engine": "node scripts/bundle-engine.js",
+    "vscode:prepublish": "npm run compile && npm run bundle-engine",
+    "package": "npm run compile && npm run bundle-engine && npx --yes @vscode/vsce package --no-dependencies",
+    "package:vscode": "npm run package",
+    "package:openvsx": "npm run package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

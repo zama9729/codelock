@@ -1,0 +1,12 @@
+version: 1
+name: Enterprise Strict Mode
+enabled: true
+rules:
+  - resources:
+      - "**"
+    actions:
+      - edit
+      - delete
+      - rename
+    decision: password
+    reason: Every change requires a password unless a more specific rule applies.

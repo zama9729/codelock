@@ -1,0 +1,10 @@
+version: 1
+name: Default Development
+enabled: true
+rules:
+  - resources:
+      - "src/**"
+    actions:
+      - edit
+    decision: allow
+    reason: Application source is editable unless a more specific rule applies.

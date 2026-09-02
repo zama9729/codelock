@@ -1,0 +1,12 @@
+version: 1
+name: Production Configuration
+enabled: true
+rules:
+  - resources:
+      - "config/production/**"
+      - "**/*.prod.yaml"
+    actions:
+      - edit
+      - delete
+    decision: block
+    reason: Production configuration is blocked in the IDE.

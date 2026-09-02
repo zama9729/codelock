@@ -1,0 +1,12 @@
+# Example: hard-block migration files. Not enabled automatically.
+version: 1
+name: Database Protection
+enabled: true
+rules:
+  - resources:
+      - src/database/migrations/**
+    actions:
+      - edit
+      - delete
+    decision: block
+    reason: Production database migrations are immutable.

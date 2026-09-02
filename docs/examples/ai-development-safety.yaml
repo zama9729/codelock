@@ -1,0 +1,19 @@
+version: 1
+name: AI Development Safety
+enabled: true
+rules:
+  - resources:
+      - "src/**"
+    actions:
+      - edit
+      - delete
+      - rename
+    decision: warn
+    reason: Confirm IDE changes to application source before they are saved.
+  - resources:
+      - ".codelock/policy.yaml"
+    actions:
+      - edit
+      - delete
+    decision: password
+    reason: Policy changes must be authorized. Unsigned YAML is still not tamper-proof.

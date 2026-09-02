@@ -1,0 +1,14 @@
+version: 1
+name: Sensitive Business Logic
+enabled: true
+rules:
+  - resources:
+      - "src/payroll/**"
+      - "src/billing/**"
+      - "src/pricing/**"
+    actions:
+      - edit
+      - delete
+      - rename
+    decision: password
+    reason: Business-critical calculation code requires a password before it can be changed.

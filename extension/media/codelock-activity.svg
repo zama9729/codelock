@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="CodeLock">
+  <circle cx="12" cy="12" r="11" fill="#111111"/>
+  <path d="M8.25 10.75c0-2.1 1.65-3.75 3.75-3.75s3.75 1.65 3.75 3.75" fill="none" stroke="#ffffff" stroke-width="1.55" stroke-linecap="round"/>
+  <path d="M7.35 12.1c-.85.55-.85 1.45-.85 2.4s0 1.85.85 2.4" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M16.65 12.1c.85.55.85 1.45.85 2.4s0 1.85-.85 2.4" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M13.15 10.35l-2.3 5.3" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+</svg>

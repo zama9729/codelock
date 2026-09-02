@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codelock"
+version = "0.1.6"
+description = "Offline-first protection engine for source-code files and folders"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "CodeLock" }]
+keywords = ["security", "ide", "protection", "offline", "policy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+dependencies = [
+    "argon2-cffi>=23.1.0",
+    "cryptography>=42.0.0",
+    "PyYAML>=6.0.1",
+    "platformdirs>=4.2.0",
+    "click>=8.1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-timeout>=2.3.0",
+]
+
+[project.scripts]
+codelock = "codelock.cli.commands:main"
+
+[tool.setuptools.packages.find]
+where = ["core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["core"]
+addopts = "-q --strict-markers --tb=short"
+timeout = 60
+markers = [
+    "unit: isolated unit tests",
+    "integration: multi-component tests",
+    "e2e: end-to-end scenarios",
+    "performance: timing benchmarks",
+    "security: security-focused tests",
+    "offline: operations with network disabled",
+]
+
+[tool.coverage.run]
+source = ["core/codelock"]
+branch = true
+omit = ["core/codelock/cli/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]

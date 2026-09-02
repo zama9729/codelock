@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLock — Complete User Guide</title>
+  <style>
+    @page { margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: #1a1a1a;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+      background: #fff;
+    }
+    .cover {
+      text-align: center;
+      margin-bottom: 40px;
+      page-break-after: always;
+    }
+    .cover img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    .cover h1 { font-size: 2.4em; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .cover .tagline { color: #555; font-size: 1.15em; margin-bottom: 8px; }
+    .cover .version { color: #888; font-size: 0.95em; }
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .hero-strip img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    h2 {
+      font-size: 1.45em;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #111;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 1.1em; margin: 24px 0 8px; page-break-after: avoid; }
+    p { margin: 0 0 12px; }
+    .section-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 16px 0 20px;
+    }
+    .toc { background: #f6f6f6; padding: 20px 24px; border-radius: 8px; margin: 24px 0; }
+    .toc ol { margin: 0; padding-left: 22px; }
+    .toc li { margin: 4px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.92em;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0f0f0; font-weight: 600; }
+    .pros th { background: #e8f5e9; }
+    .cons th { background: #ffebee; }
+    pre, code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.88em;
+      background: #f4f4f4;
+      border-radius: 4px;
+    }
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      border: 1px solid #e0e0e0;
+      line-height: 1.45;
+    }
+    code { padding: 2px 6px; }
+    pre code { padding: 0; background: none; }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      margin: 0 0 14px;
+      padding-left: 36px;
+      position: relative;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      background: #111;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.8em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .callout {
+      border-left: 4px solid #111;
+      padding: 12px 16px;
+      margin: 16px 0;
+      background: #fafafa;
+    }
+    .warning {
+      border-left-color: #c62828;
+      background: #fff5f5;
+    }
+    .flow {
+      text-align: center;
+      font-size: 1.05em;
+      padding: 16px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    .credit { font-size: 0.8em; color: #999; margin-top: 40px; text-align: center; }
+    .page-break { page-break-before: always; }
+    @media print {
+      body { padding: 0; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&q=80" alt="Developer code on screen" />
+    <h1>CodeLock</h1>
+    <p class="tagline">Complete User Guide — Limitations, Setup, Policies &amp; Examples</p>
+    <p class="version">Version 0.2.0 · Offline-first · Policy-driven protection</p>
+    <div class="hero-strip">
+      <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Security concept" />
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80" alt="Laptop development" />
+    </div>
+  </div>
+
+  <div class="flow"><strong>File</strong> &rarr; <strong>Protection</strong> &rarr; <strong>Policy</strong></div>
+
+  <p>CodeLock protects source files in VS Code and Cursor. When something tries to change a protected file, CodeLock allows, asks for confirmation, requires a password, or blocks — according to rules you control. Everything runs <strong>locally</strong>: no cloud, no telemetry, no account.</p>
+
+  <div class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li>Pros and cons</li>
+      <li>Requirements &amp; installation</li>
+      <li>Step-by-step: protect, unlock, remove</li>
+      <li>Policies &amp; templates</li>
+      <li>Check, History, password backup</li>
+      <li>AI protection behavior</li>
+      <li>CLI &amp; policy YAML</li>
+      <li>Complete limitations</li>
+      <li>Examples &amp; troubleshooting</li>
+    </ol>
+  </div>
+
+  <h2>1. Pros and cons</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80" alt="Team collaboration" />
+
+  <h3>Pros</h3>
+  <table class="pros">
+    <tr><th>Benefit</th><th>Why it matters</th></tr>
+    <tr><td>Two-click protect</td><td>Right-click → Protect File → Password → done</td></tr>
+    <tr><td>Named policies</td><td>Reusable “Payroll Protection”, “Auth”, etc.</td></tr>
+    <tr><td>Per-file passwords</td><td>Different secrets for different areas</td></tr>
+    <tr><td>AI edit blocking</td><td>3 password tries, then skip + copyable summary</td></tr>
+    <tr><td>Fully offline</td><td>No network for lock, unlock, audit, policies</td></tr>
+    <tr><td>Argon2id hashes</td><td>Passwords never stored in policy YAML</td></tr>
+    <tr><td>Encrypted backup</td><td>Download .clvault — safe without backup password</td></tr>
+    <tr><td>Fail-closed engine</td><td>Corrupt policy or down engine → deny, not allow</td></tr>
+  </table>
+
+  <h3>Cons</h3>
+  <table class="cons">
+    <tr><th>Limitation</th><th>Reality</th></tr>
+    <tr><td>IDE-level only</td><td>Terminal, git, other editors can bypass</td></tr>
+    <tr><td>No AI detection</td><td>Cannot label edits as “from AI” reliably</td></tr>
+    <tr><td>Unsigned policy file</td><td>Repo writers can edit .codelock/policy.yaml</td></tr>
+    <tr><td>No password recovery</td><td>Forgotten lock passwords are not recoverable</td></tr>
+    <tr><td>Session memory</td><td>Unlock cleared on engine/IDE restart</td></tr>
+    <tr><td>Not OS-wide</td><td>No kernel / filesystem driver in this version</td></tr>
+  </table>
+
+  <h2 class="page-break">2. Installation — every step</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1517694712207-ff08fb79a128?w=1200&q=80" alt="Developer workspace" />
+
+  <h3>Step 1 — Python engine</h3>
+  <pre><code>cd Codelock
+python -m pip install -e ".[dev]"
+python -m codelock version</code></pre>
+
+  <h3>Step 2 — Install extension</h3>
+  <ol class="steps">
+    <li>Open VS Code or Cursor</li>
+    <li><code>Ctrl+Shift+P</code> → <strong>Extensions: Install from VSIX</strong></li>
+    <li>Select <code>extension\codelock-0.2.0.vsix</code></li>
+    <li><strong>Reload Window</strong></li>
+  </ol>
+
+  <h3>Step 3 — Open your project</h3>
+  <p><strong>File → Open Folder</strong> → your application code (not necessarily the CodeLock repo).</p>
+
+  <h3>Step 4 — Verify</h3>
+  <ul>
+    <li>Status bar: <strong>CodeLock</strong> or <strong>N Protected</strong></li>
+    <li>Click → panel opens with Locks / Policies / Check / History</li>
+  </ul>
+
+  <h3>Step 5 — Python path (if engine fails)</h3>
+  <p>Settings → <code>codelock.pythonPath</code> → full path to <code>python.exe</code></p>
+
+  <h2>3. Protect a file (step by step)</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&q=80" alt="Code protection" />
+
+  <p><strong>Example:</strong> protect <code>README.md</code></p>
+  <ol class="steps">
+    <li>Explorer → right-click <code>README.md</code></li>
+    <li><strong>CodeLock → Protect File</strong></li>
+    <li>Choose <strong>Password</strong> (or Ask Before Changes / Block)</li>
+    <li>Enter password twice</li>
+    <li>Optional: <strong>Save as Policy</strong> → name it e.g. “Docs Protection”</li>
+  </ol>
+  <div class="callout">Removing protection always requires the password for Password-mode locks.</div>
+
+  <h3>Protect multiple files</h3>
+  <ol class="steps">
+    <li><code>Ctrl+click</code> to select several files</li>
+    <li>Right-click → <strong>CodeLock → Protect File</strong></li>
+    <li>Same protection type for all → optional Save as Policy</li>
+  </ol>
+
+  <h3>Protect a folder</h3>
+  <ol class="steps">
+    <li>Right-click <code>src/payroll/</code></li>
+    <li><strong>CodeLock → Protect Folder</strong></li>
+    <li>Choose Password → set password</li>
+  </ol>
+  <p>Globs like <code>src/payroll/**</code> are used internally — you never type them in the normal UI.</p>
+
+  <h2 class="page-break">4. Unlock &amp; remove protection</h2>
+
+  <h3>Unlock File (temporary)</h3>
+  <ol class="steps">
+    <li>Right-click protected file → <strong>Unlock File</strong></li>
+    <li>Enter password</li>
+    <li>Edit until <strong>Lock Again</strong> or IDE closes</li>
+  </ol>
+
+  <h3>Remove Protection (permanent)</h3>
+  <ol class="steps">
+    <li><strong>CodeLock → Remove Protection</strong></li>
+    <li>Confirm dialog</li>
+    <li>Enter password (Password mode)</li>
+  </ol>
+
+  <h2>5. Policies</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="Planning and policies" />
+
+  <h3>Create policy</h3>
+  <ol class="steps">
+    <li>CodeLock panel → <strong>Policies</strong> → <strong>+ Create Policy</strong></li>
+    <li>Name: <em>Payroll Protection</em></li>
+    <li>Description (optional)</li>
+    <li>Protection: Password / Ask Before Changes / Block</li>
+    <li>Select files or folders → Create</li>
+  </ol>
+
+  <h3>Apply existing policy</h3>
+  <p>Policy card → <strong>Apply</strong> → select more resources → password if needed.</p>
+
+  <h3>Templates</h3>
+  <table>
+    <tr><th>Template</th><th>Use for</th></tr>
+    <tr><td>Password protect</td><td>Selected paths need authorization</td></tr>
+    <tr><td>Ask before edit</td><td>Confirmation before changes</td></tr>
+    <tr><td>Hard block</td><td>No edits allowed</td></tr>
+    <tr><td>Protect secrets</td><td>.env, keys, credentials</td></tr>
+    <tr><td>Protect source</td><td>Everything under src/</td></tr>
+  </table>
+
+  <h3>Conflicts</h3>
+  <p>If a file already has protection: <strong>Replace Existing</strong> / <strong>Keep Current</strong> / <strong>Cancel</strong>. No silent overrides.</p>
+
+  <h2>6. Check, History, backup</h2>
+
+  <h3>Check tab</h3>
+  <pre><code>File: src/payroll/salary.ts
+Action: Edit
+Result: PASSWORD REQUIRED — Payroll Protection</code></pre>
+  <p>Uses the <strong>same engine</strong> as real saves.</p>
+
+  <h3>History tab</h3>
+  <p>Local audit: lock, unlock, block events. Passwords never logged.</p>
+
+  <h3>Password backup</h3>
+  <ol class="steps">
+    <li>Policies → <strong>Set backup password</strong></li>
+    <li>New locks auto-saved encrypted</li>
+    <li><strong>View my passwords</strong> (inside CodeLock only)</li>
+    <li><strong>Download encrypted backup</strong> (.clvault)</li>
+  </ol>
+
+  <h2 class="page-break">7. AI protection</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80" alt="AI technology" />
+
+  <ol class="steps">
+    <li>AI tries to save a locked file → password prompt</li>
+    <li>Up to <strong>3 attempts</strong></li>
+    <li>Still wrong → change reverted, file skipped</li>
+    <li>Summary: “CodeLock blocked N protected file edit(s)”</li>
+    <li><strong>Copy summary</strong> → paste into AI chat</li>
+  </ol>
+
+  <h2>8. CLI quick reference</h2>
+  <pre><code>python -m codelock status
+python -m codelock protect src/payroll/salary.ts --mode password
+python -m codelock unlock --duration 15m --path src/payroll/salary.ts
+python -m codelock unprotect src/payroll/salary.ts
+python -m codelock policy simulate src/payroll/salary.ts --action edit
+python -m codelock audit --limit 20</code></pre>
+
+  <h2>9. Policy YAML (advanced)</h2>
+  <pre><code>version: 1
+name: CodeLock
+rules:
+  - path: "src/payroll/**"
+    mode: password
+    policy_name: "Payroll Protection"
+  - path: "db/migrations/**"
+    mode: block
+    policy_name: "Database Protection"</code></pre>
+  <div class="callout warning"><strong>Never</strong> put passwords in policy.yaml.</div>
+
+  <h2>10. Complete limitations</h2>
+  <img class="section-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80" alt="Risk and planning" />
+
+  <h3>NOT guaranteed</h3>
+  <ul>
+    <li>Arbitrary OS processes, terminal commands, other editors</li>
+    <li>Admin/root or compromised operating system</li>
+    <li>Tamper-proof policy (YAML is unsigned configuration)</li>
+    <li>Reliable AI vs human edit attribution</li>
+    <li>Password recovery from forgotten lock passwords</li>
+    <li>Cross-machine password sync</li>
+    <li>Following symlinks for rule matching</li>
+    <li>Persistence of unlock after engine restart</li>
+  </ul>
+
+  <h3>IS guaranteed (within IDE scope)</h3>
+  <ul>
+    <li>Open/save/create/delete/rename through CodeLock integration</li>
+    <li>Fail-closed on corrupt policy and path traversal</li>
+    <li>Argon2id password storage</li>
+    <li>Check tab matches live enforcement</li>
+    <li>No network for core operations</li>
+  </ul>
+
+  <h2>11. Example project</h2>
+  <pre><code>my-app/
+  src/auth/login.ts       → PASSWORD "Auth"
+  src/payroll/salary.ts   → PASSWORD "Payroll"
+  src/ui/dashboard.ts     → ALLOW / open
+  db/migrations/001.sql   → BLOCK "Database"</code></pre>
+
+  <ol class="steps">
+    <li>Create Auth policy → Password → src/auth/**</li>
+    <li>Create Payroll policy → src/payroll/**</li>
+    <li>Create Database policy → Block → db/migrations/**</li>
+    <li>Check salary.ts → PASSWORD REQUIRED</li>
+    <li>Check 001.sql → BLOCK</li>
+    <li>AI edits dashboard.ts → allowed</li>
+    <li>AI edits login.ts → password or blocked summary</li>
+  </ol>
+
+  <h2>12. Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td>Engine unavailable</td><td>Retry Engine; set codelock.pythonPath</td></tr>
+    <tr><td>Icon missing in list</td><td>Reinstall VSIX 0.2.0+</td></tr>
+    <tr><td>Can't remove lock</td><td>Password required</td></tr>
+    <tr><td>Forgot password</td><td>No recovery — reset or new locks</td></tr>
+  </table>
+
+  <h2>Quick reference</h2>
+  <pre><code>Protect:     Right-click → CodeLock → Protect File → Password
+Unlock:      CodeLock → Unlock File → [password]
+Remove:      CodeLock → Remove Protection → confirm → [password]
+Policies:    CodeLock → Manage Policies</code></pre>
+
+  <p class="credit">
+    CodeLock 0.2.0 · MIT License · Images:
+    <a href="https://unsplash.com">Unsplash</a> (Unsplash License)
+  </p>
+
+</body>
+</html>

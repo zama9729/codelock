@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Extension compile
+        run: npm --prefix extension ci && npm --prefix extension run compile
+      - name: Secret strings
+        run: |
+          if grep -R --include='*.py' --include='*.ts' -nE 'BEGIN PRIVATE KEY|BEGIN RSA PRIVATE KEY' core extension/src cli; then
+            echo "Forbidden secret material in source" >&2
+            exit 1
+          fi

@@ -1,0 +1,21 @@
+{
+  "name": "codelock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline-first AI code protection — monorepo scripts",
+  "scripts": {
+    "test": "python -m pytest",
+    "test:unit": "python -m pytest tests/unit",
+    "test:integration": "python -m pytest tests/integration",
+    "test:e2e": "python -m pytest tests/e2e",
+    "test:security": "python -m pytest tests/security",
+    "compile": "npm --prefix extension run compile",
+    "watch": "npm --prefix extension run watch",
+    "package": "npm --prefix extension run package",
+    "open": "cursor --command codelock.openCodeLock",
+    "lint": "npm --prefix extension run lint"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

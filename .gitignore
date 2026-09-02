@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.python-version
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node / extension
+node_modules/
+extension/out/
+extension/dist/
+*.vsix
+.vscode-test/
+
+# Local secrets and engine data (never commit)
+.codelock/local.yaml
+.codelock/secrets/
+.codelock/vault/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Test artifacts
+.tox/
+.hypothesis/
