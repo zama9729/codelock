@@ -190,7 +190,14 @@ Details: [docs/architecture.md](docs/architecture.md), [docs/ipc.md](docs/ipc.md
 
 ### Extension
 
-Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=codelock.codelock) or [Open VSX](https://open-vsx.org/extension/codelock/codelock).
+Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=codelock.codelock) (`codelock.codelock`) or [Open VSX](https://open-vsx.org/extension/codelock-protect/codelock) (`codelock-protect.codelock`).
+
+**Marketplace installs (recorded 2026-12-07):**
+
+| Marketplace | Extension ID | Version | Installs / downloads |
+|-------------|--------------|---------|----------------------|
+| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=codelock.codelock) | `codelock.codelock` | 0.7.4 | **40 installs** (269 downloads) |
+| [Open VSX](https://open-vsx.org/extension/codelock-protect/codelock) | `codelock-protect.codelock` | 0.7.4 | **2,040 downloads** |
 
 ```bash
 code --install-extension codelock.codelock

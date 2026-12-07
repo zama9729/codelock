@@ -88,9 +88,9 @@ CodeLock **refuses to protect** `README.md`, `extension/`, and other repository 
 
 
 
-- [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=codelock.codelock) — `codelock.codelock`
+- [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=codelock.codelock) — `codelock.codelock` (40 installs / 269 downloads as of 2026-12-07)
 
-- [Open VSX](https://open-vsx.org/extension/codelock/codelock) — `codelock.codelock`
+- [Open VSX](https://open-vsx.org/extension/codelock-protect/codelock) — `codelock-protect.codelock` (2,040 downloads as of 2026-12-07)
 
 
 
